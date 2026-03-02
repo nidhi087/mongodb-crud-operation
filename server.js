@@ -1,18 +1,22 @@
 const express = require('express');
 const app = express();
 
+const connectDB = require('./config/db');
 const apiRoutes = require('./routes');
-const errorHandler = require("./middleware/errorMiddleware");
+const errorHandler = require('./middleware/errorMiddleware');
 
-app.use(express.json()); // To read POST data
+// Connect to MongoDB
+connectDB();
+
+app.use(express.json());
 
 // Routes
 app.use('/api', apiRoutes);
 
-// ⭐ Global Error Handler (Must be last)
+// Global Error Handler (must be last)
 app.use(errorHandler);
 
 const PORT = 3000;
 app.listen(PORT, () => {
-    console.log(`Server is running on http://localhost:${PORT}/api/products`);
+    console.log(`Server is running on http://localhost:${PORT}`);
 });
